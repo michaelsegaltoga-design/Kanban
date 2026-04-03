@@ -1,0 +1,213 @@
+.column {
+  background-color: var(--column-bg, var(--color-background));
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  min-width: 320px;
+  max-height: 100%;
+  padding: 0.75rem;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  transition: all var(--transition-normal);
+}
+
+.columnOver {
+  filter: brightness(0.95);
+  box-shadow: inset 0 0 0 2px var(--color-blue-primary);
+}
+
+.header {
+  margin-bottom: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+.titleDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  margin: -0.5rem;
+  transition: background-color var(--transition-normal);
+}
+
+@media (prefers-color-scheme: dark) {
+  .titleDisplay:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .titleDisplay:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-dark-navy);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gray-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.125rem 0.6rem;
+  border-radius: 12px;
+}
+
+.editTitleForm {
+  display: flex;
+}
+
+.titleInput {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-dark-navy);
+  background: var(--color-surface);
+  border: 2px solid var(--color-blue-primary);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.6rem;
+  outline: none;
+  font-family: inherit;
+  margin: -0.5rem;
+  width: calc(100% + 1rem); /* compensate for negative margin */
+}
+
+.cardContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  min-height: 2px; /* acts as drop target area even when empty */
+  padding-bottom: 0.5rem; /* give space at bottom */
+}
+
+/* Custom scrollbar for cards container */
+.cardContainer::-webkit-scrollbar {
+  width: 6px;
+}
+.cardContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cardContainer::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 10px;
+}
+
+.addCardButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+  border-radius: var(--radius-md);
+  color: var(--color-gray-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-normal);
+}
+
+@media (prefers-color-scheme: dark) {
+  .addCardButton:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-surface);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .addCardButton:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--color-dark-navy);
+  }
+}
+
+.addCardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  background-color: var(--color-surface);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.addCardInput, .addCardTextarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  background-color: var(--color-surface);
+  color: var(--color-dark-navy);
+  transition: border-color var(--transition-normal);
+}
+
+.addCardInput:focus, .addCardTextarea:focus {
+  border-color: var(--color-blue-primary);
+}
+
+.addCardTextarea {
+  resize: vertical;
+}
+
+.addCardActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--color-blue-primary);
+  color: white;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background-color var(--transition-normal);
+}
+
+.primaryButton:hover {
+  background-color: #1a82b3;
+}
+
+.cancelButton {
+  display: flex;
+  align-items: center;
+  color: var(--color-gray-text);
+  padding: 0.4rem;
+  border-radius: 4px;
+  transition: background-color var(--transition-normal);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cancelButton:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-surface);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .cancelButton:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--color-dark-navy);
+  }
+}

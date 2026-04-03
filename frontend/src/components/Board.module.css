@@ -1,0 +1,26 @@
+.boardContainer {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100%;
+  padding: 1.5rem;
+}
+
+/* Custom scrollbar for board for horizontal scrolling */
+.boardContainer::-webkit-scrollbar {
+  height: 8px;
+}
+.boardContainer::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+.boardContainer::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 10px;
+}
+
+.board {
+  display: flex;
+  gap: 1.5rem;
+  height: 100%;
+  align-items: flex-start;
+}
